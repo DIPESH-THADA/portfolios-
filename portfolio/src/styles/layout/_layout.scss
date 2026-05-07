@@ -1,0 +1,105 @@
+// ============================================================
+// _layout.scss — Container, grid, section wrappers
+// ============================================================
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+// Container
+.container {
+  width: 100%;
+  max-width: v.$container-max;
+  margin: 0 auto;
+  padding: 0 v.$space-6;
+
+  @include m.sm { padding: 0 v.$space-8; }
+  @include m.lg { padding: 0 v.$space-12; }
+}
+
+// Section base
+.section {
+  @include m.section;
+  position: relative;
+  overflow: hidden;
+}
+
+.section--alt { background: var(--clr-bg-alt); }
+
+// Section header
+.section__header {
+  text-align: center;
+  margin-bottom: v.$space-16;
+
+  @include m.max-md { margin-bottom: v.$space-12; }
+}
+
+.section__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$space-2;
+  padding: v.$space-1 v.$space-4;
+  background: var(--clr-accent-alpha);
+  color: var(--clr-accent);
+  border: 1px solid rgba(245,158,11,0.25);
+  border-radius: v.$radius-full;
+  font-family: v.$font-mono;
+  font-size: v.$font-size-xs;
+  font-weight: v.$font-weight-semibold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: v.$space-4;
+}
+
+.section__title {
+  @include m.section-title;
+  font-size: v.$font-size-4xl;
+
+  @include m.max-md { font-size: v.$font-size-3xl; }
+  @include m.max-sm { font-size: v.$font-size-2xl; }
+}
+
+.section__subtitle {
+  @include m.body-text(v.$font-size-lg);
+  max-width: 560px;
+  margin: 0 auto;
+
+  @include m.max-md { font-size: v.$font-size-md; }
+}
+
+// Grid systems
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-8;
+
+  @include m.md { grid-template-columns: repeat(2, 1fr); }
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-6;
+
+  @include m.md { grid-template-columns: repeat(2, 1fr); }
+  @include m.lg { grid-template-columns: repeat(3, 1fr); }
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: v.$space-4;
+
+  @include m.md { grid-template-columns: repeat(3, 1fr); }
+  @include m.lg { grid-template-columns: repeat(4, 1fr); }
+}
+
+// Decorative background shapes
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+
+  [data-theme="dark"] & { opacity: 0.08; }
+}

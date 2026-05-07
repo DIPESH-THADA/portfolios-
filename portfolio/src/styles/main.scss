@@ -1,0 +1,17 @@
+// ============================================================
+// main.scss — Master stylesheet entry point
+// ============================================================
+
+// Base
+@use "base/variables" as v;
+@use "base/mixins" as m;
+@use "base/reset";
+
+// Layout
+@use "layout/layout";
+
+// Components
+@use "components/navbar";
+@use "components/hero";
+@use "components/sections";
+@use "components/modal";

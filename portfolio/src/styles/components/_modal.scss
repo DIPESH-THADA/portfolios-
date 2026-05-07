@@ -1,0 +1,209 @@
+// ============================================================
+// _modal.scss — Modal overlay and project detail modal
+// ============================================================
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+// Overlay
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: v.$z-overlay;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity v.$transition-base, visibility v.$transition-base;
+  @include m.flex-center;
+  padding: v.$space-4;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+
+    .modal { transform: scale(1); opacity: 1; }
+  }
+}
+
+// Modal
+.modal {
+  background: var(--clr-bg-card);
+  border: 1px solid var(--clr-border);
+  border-radius: v.$radius-2xl;
+  max-width: 680px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.92);
+  opacity: 0;
+  transition: transform v.$transition-spring, opacity v.$transition-base;
+  box-shadow: var(--shadow-xl);
+  @include m.custom-scrollbar;
+
+  &__header {
+    position: relative;
+  }
+
+  &__image {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background: var(--clr-surface);
+    @include m.flex-center;
+    font-size: 4rem;
+    border-radius: v.$radius-2xl v.$radius-2xl 0 0;
+  }
+
+  &__close {
+    position: absolute;
+    top: v.$space-4;
+    right: v.$space-4;
+    @include m.flex-center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: v.$font-size-lg;
+    transition: all v.$transition-fast;
+
+    &:hover {
+      background: var(--clr-accent);
+      transform: rotate(90deg);
+    }
+  }
+
+  &__body {
+    padding: v.$space-8;
+  }
+
+  &__category {
+    font-family: v.$font-mono;
+    font-size: v.$font-size-xs;
+    color: var(--clr-accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: v.$space-2;
+  }
+
+  &__title {
+    font-family: v.$font-display;
+    font-size: v.$font-size-3xl;
+    font-weight: v.$font-weight-extrabold;
+    color: var(--clr-text);
+    letter-spacing: -0.03em;
+    margin-bottom: v.$space-4;
+
+    @include m.max-sm { font-size: v.$font-size-2xl; }
+  }
+
+  &__desc {
+    font-size: v.$font-size-md;
+    color: var(--clr-text-muted);
+    line-height: v.$line-height-relaxed;
+    margin-bottom: v.$space-6;
+  }
+
+  &__section-title {
+    font-size: v.$font-size-sm;
+    font-weight: v.$font-weight-semibold;
+    color: var(--clr-text);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: v.$space-3;
+  }
+
+  &__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-2;
+    margin-bottom: v.$space-6;
+  }
+
+  &__tag {
+    padding: v.$space-1 v.$space-3;
+    background: var(--clr-accent-alpha);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-radius: v.$radius-full;
+    font-family: v.$font-mono;
+    font-size: v.$font-size-xs;
+    color: var(--clr-accent);
+  }
+
+  &__links {
+    display: flex;
+    gap: v.$space-4;
+    padding-top: v.$space-6;
+    border-top: 1px solid var(--clr-border);
+  }
+
+  &__link {
+    &-primary { @include m.btn-primary; }
+    &-outline  { @include m.btn-outline; }
+  }
+}
+
+// ============================================================
+// _utilities.scss — Helper classes
+// ============================================================
+
+// Back to top floating button
+.back-to-top {
+  position: fixed;
+  bottom: v.$space-8;
+  right: v.$space-8;
+  @include m.flex-center;
+  width: 44px;
+  height: 44px;
+  border-radius: v.$radius-md;
+  background: var(--clr-accent);
+  color: var(--clr-text-invert);
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-accent);
+  z-index: v.$z-above;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all v.$transition-spring;
+  pointer-events: none;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+
+  &:hover { transform: translateY(-4px); }
+
+  svg { width: 20px; height: 20px; }
+}
+
+// Tag pill
+.tag {
+  display: inline-block;
+  padding: v.$space-1 v.$space-3;
+  background: var(--clr-bg-alt);
+  border: 1px solid var(--clr-border);
+  border-radius: v.$radius-full;
+  font-family: v.$font-mono;
+  font-size: v.$font-size-xs;
+  color: var(--clr-text-muted);
+}
+
+// Highlight accent text
+.accent { color: var(--clr-accent); }
+
+// Screen reader only
+.sr-only { @include m.sr-only; }
+
+// Divider
+.divider {
+  width: 48px;
+  height: 3px;
+  background: var(--clr-accent);
+  border-radius: v.$radius-full;
+  margin: v.$space-4 0;
+}

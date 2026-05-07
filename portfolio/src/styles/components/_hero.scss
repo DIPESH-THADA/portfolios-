@@ -1,0 +1,356 @@
+// ============================================================
+// _hero.scss — Full-screen hero section
+// ============================================================
+@use "../base/variables" as v;
+@use "../base/mixins" as m;
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: v.$nav-height;
+  background: var(--clr-bg);
+  position: relative;
+  overflow: hidden;
+  margin-top: v.$space-6;
+
+  // ── Animated grid background ──────────────────────────────
+  &__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--clr-border-light) 1px, transparent 1px),
+      linear-gradient(90deg, var(--clr-border-light) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.5;
+    pointer-events: none;
+    mask-image: radial-gradient(
+      ellipse 80% 80% at 50% 50%,
+      black 30%,
+      transparent 100%
+    );
+  }
+
+  // ── Glowing orbs ──────────────────────────────────────────
+  &__orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+
+    &--1 {
+      width: 600px;
+      height: 600px;
+      top: -200px;
+      right: -100px;
+      background: radial-gradient(
+        circle,
+        rgba(245, 158, 11, 0.12) 0%,
+        transparent 70%
+      );
+      animation: float 8s ease-in-out infinite;
+    }
+
+    &--2 {
+      width: 400px;
+      height: 400px;
+      bottom: -100px;
+      left: -100px;
+      background: radial-gradient(
+        circle,
+        rgba(245, 158, 11, 0.08) 0%,
+        transparent 70%
+      );
+      animation: float 10s ease-in-out infinite reverse;
+    }
+  }
+
+  // ── Main content grid ─────────────────────────────────────
+  // FIX: hero__content now handles BOTH the grid layout AND
+  // holds .hero__text + .hero__image as proper grid children.
+  // Previously the selector was duplicated with conflicting
+  // max-width only rules — unified here.
+  &__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr; // mobile: stack
+    gap: v.$space-10;
+    align-items: center;
+
+    // Tablet: give image some room beside text
+    @include m.md {
+      grid-template-columns: 1fr 1fr;
+      gap: v.$space-12;
+    }
+
+    // Desktop: text gets more space
+    @include m.lg {
+      grid-template-columns: 1.1fr 1fr;
+      gap: v.$space-16;
+    }
+  }
+
+  // ── Text column ───────────────────────────────────────────
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-5;
+
+    // On mobile, text comes first (default DOM order).
+    // On tablet+, text stays on the left.
+  }
+
+  &__title {
+    font-family: v.$font-display;
+    font-weight: v.$font-weight-extrabold;
+    letter-spacing: -0.03em;
+    line-height: v.$line-height-tight;
+    color: var(--clr-text);
+    font-size: clamp(2rem, 6vw, v.$font-size-7xl);
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  &__name {
+    color: var(--clr-accent);
+    display: block;
+  }
+
+  &__subtitle {
+    display: flex;
+    align-items: center;
+    gap: v.$space-1;
+    min-height: 32px;
+    animation: fadeInUp 0.6s ease 0.15s both;
+  }
+
+  &__typing {
+    font-family: v.$font-mono;
+    font-size: clamp(v.$font-size-md, 2.5vw, v.$font-size-xl);
+    font-weight: v.$font-weight-semibold;
+    color: var(--clr-accent);
+  }
+
+  &__cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.2em;
+    background: var(--clr-accent);
+    border-radius: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+    margin-left: 2px;
+  }
+
+  &__description {
+    font-size: clamp(v.$font-size-sm, 1.8vw, v.$font-size-lg);
+    color: var(--clr-text-muted);
+    line-height: v.$line-height-relaxed;
+    max-width: 520px;
+    animation: fadeInUp 0.6s ease 0.3s both;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-4;
+    animation: fadeInUp 0.6s ease 0.4s both;
+
+    // Stack buttons on very small screens
+    @media (max-width: 400px) {
+      flex-direction: column;
+    }
+  }
+
+  // ── Hero image column ─────────────────────────────────────
+  // FIX: the image was invisible because:
+  //   1. No explicit width/height constraints on the wrapper
+  //   2. img had no dimensions when no natural image loads
+  //   3. On mobile the column collapsed to 0 height
+  // Solution: give the wrapper a defined aspect ratio / min-height,
+  // ensure img fills it, and show a CSS fallback when the file is missing.
+  &__image {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto; // center on mobile
+    justify-self: center;
+    border-radius: v.$radius-2xl;
+    overflow: hidden;
+    // Gradient border effect
+    box-shadow:
+      0 0 0 2px var(--clr-accent),
+      0 24px 60px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.8s ease 0.2s both;
+
+    // Maintain a visible area even if the image hasn't loaded
+    min-height: 260px;
+    background: var(--clr-bg-alt);
+
+    @include m.md {
+      max-width: 400px;
+      min-height: 360px;
+      justify-self: end;
+    }
+
+    @include m.lg {
+      max-width: 480px;
+      min-height: 420px;
+    }
+
+    // The real image
+    img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top; // favour face/head
+      border-radius: inherit;
+      // Smooth load
+      transition: opacity 0.3s ease;
+      border-radius: v.$radius-lg;
+      &[src=""] {
+        opacity: 0;
+      }
+    }
+
+    // CSS-only emoji fallback shown when onerror fires
+    // (the onerror in HTML adds .hero__image--fallback)
+    &--fallback &-placeholder,
+    &-placeholder {
+      display: none;
+    }
+
+    &--fallback &-placeholder {
+      display: flex;
+    }
+
+    // Fallback placeholder sits absolutely inside the wrapper
+    &-placeholder {
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(4rem, 12vw, 8rem);
+      background: var(--clr-bg-alt);
+      border-radius: inherit;
+    }
+  }
+
+  // ── Stats strip ───────────────────────────────────────────
+  &__stats {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: v.$space-6 v.$space-4;
+    margin-top: v.$space-12;
+    padding-top: v.$space-8;
+    border-top: 1px solid var(--clr-border);
+    animation: fadeInUp 0.6s ease 0.5s both;
+
+    @include m.sm {
+      grid-template-columns: repeat(4, 1fr);
+      gap: v.$space-8;
+    }
+  }
+
+  &__stat {
+    text-align: center;
+
+    @include m.sm {
+      text-align: left;
+    }
+  }
+
+  &__stat-number {
+    font-family: v.$font-display;
+    font-size: clamp(v.$font-size-2xl, 4vw, v.$font-size-3xl);
+    font-weight: v.$font-weight-extrabold;
+    color: var(--clr-accent);
+    letter-spacing: -0.03em;
+    line-height: 1;
+    display: block;
+  }
+
+  &__stat-label {
+    font-size: v.$font-size-xs;
+    color: var(--clr-text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: v.$space-1;
+    display: block;
+  }
+
+  // ── Scroll indicator ──────────────────────────────────────
+  &__scroll {
+    position: absolute;
+    bottom: v.$space-8;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: v.$space-2;
+    color: var(--clr-text-faint);
+    font-size: v.$font-size-xs;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: fadeIn 1s ease 0.8s both;
+
+    &-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--clr-accent), transparent);
+      animation: pulse 2s infinite;
+    }
+  }
+}
+
+// ── Global button helpers used in hero ────────────────────
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: v.$space-2;
+  padding: v.$space-3 v.$space-8;
+  border-radius: v.$radius-full;
+  font-family: v.$font-body;
+  font-size: v.$font-size-sm;
+  font-weight: v.$font-weight-semibold;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all v.$transition-spring;
+  white-space: nowrap;
+
+  @include m.sm {
+    padding: v.$space-3 v.$space-8;
+    font-size: v.$font-size-md;
+  }
+
+  &--primary {
+    background: var(--clr-accent);
+    color: var(--clr-text-invert);
+    border-color: var(--clr-accent);
+
+    &:hover {
+      background: var(--clr-accent-dark);
+      border-color: var(--clr-accent-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-accent);
+    }
+  }
+
+  &--secondary {
+    background: transparent;
+    color: var(--clr-text);
+    border-color: var(--clr-border);
+
+    &:hover {
+      border-color: var(--clr-accent);
+      color: var(--clr-accent);
+      background: var(--clr-accent-alpha);
+      transform: translateY(-2px);
+    }
+  }
+}

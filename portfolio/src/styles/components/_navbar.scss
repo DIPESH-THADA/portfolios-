@@ -1,0 +1,265 @@
+// ============================================================
+// _navbar.scss — Sticky navigation bar
+// ============================================================
+@use "../base/variables" as v;
+@use "../base/mixins" as m;
+
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  height: v.$nav-height;
+  z-index: v.$z-sticky;
+  box-shadow: v.$shadow-sm;
+  transition:
+    background-color v.$transition-base,
+    box-shadow v.$transition-base,
+    border-color v.$transition-base;
+  border-bottom: 1px solid transparent;
+
+  // ── Tablet ─────────────────────────────────────────────
+  @include m.md {
+    padding: 0 v.$space-8;
+  }
+
+  // ── Desktop ────────────────────────────────────────────
+  @include m.lg {
+    padding: 0 v.$space-12;
+  }
+
+  .container {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 30px;
+    height: 100%;
+  }
+
+  &.scrolled {
+    background: var(--clr-bg-overlay);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom-color: var(--clr-border-light);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  // ── Logo ───────────────────────────────────────────────
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: v.$space-3;
+    text-decoration: none;
+    flex-shrink: 0;
+
+    &:focus-visible {
+      outline: 2px solid var(--clr-accent);
+      outline-offset: 4px;
+      border-radius: v.$radius-md;
+    }
+  }
+
+  .navbar__logo-text {
+    font-family: "Emblema One", system-ui;
+    letter-spacing: -1px;
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--clr-accent);
+
+    @include m.sm {
+      font-size: 1.575rem;
+    }
+
+    &:hover {
+      color: var(--clr-accent-dark);
+    }
+  }
+
+  // ── Desktop nav links ──────────────────────────────────
+  &__desktop {
+    display: none; // hidden on mobile
+    align-items: center;
+    gap: v.$space-4;
+
+    @include m.md {
+      display: flex;
+      gap: v.$space-1;
+    }
+
+    @include m.lg {
+      gap: v.$space-2;
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    padding: v.$space-2 v.$space-2;
+    font-family: v.$font-body;
+    font-size: v.$font-size-sm;
+    font-weight: v.$font-weight-medium;
+    color: var(--clr-text-muted);
+    border-radius: v.$radius-md;
+    text-decoration: none;
+    transition:
+      color v.$transition-fast,
+      background-color v.$transition-fast;
+    white-space: nowrap;
+
+    @include m.lg {
+      padding: v.$space-2 v.$space-3;
+      font-size: v.$font-size-md;
+    }
+
+    &:hover,
+    &.active {
+      color: var(--clr-text);
+      background: var(--clr-accent-alpha);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--clr-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  // ── Theme toggle button ────────────────────────────────
+  &__theme-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: v.$radius-md;
+    color: var(--clr-text-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all v.$transition-base;
+    flex-shrink: 0;
+
+    &:hover {
+      color: var(--clr-accent);
+      background: var(--clr-accent-alpha);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--clr-accent);
+      outline-offset: 2px;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+
+      @include m.lg {
+        width: 22px;
+        height: 22px;
+      }
+    }
+  }
+
+  // ── Hamburger button (mobile only) ─────────────────────
+  &__hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: v.$space-2;
+    border-radius: v.$radius-md;
+    background: transparent;
+    border: 1px solid var(--clr-border);
+    cursor: pointer;
+    transition: all v.$transition-base;
+    flex-shrink: 0;
+
+    // Hide on tablet and up
+    @include m.md {
+      display: none;
+    }
+
+    &:hover {
+      border-color: var(--clr-accent);
+      background: var(--clr-accent-alpha);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--clr-accent);
+      outline-offset: 2px;
+    }
+
+    span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--clr-text);
+      border-radius: 2px;
+      transition:
+        transform v.$transition-base,
+        opacity v.$transition-base;
+      transform-origin: center;
+    }
+
+    &.is-open {
+      span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      span:nth-child(2) {
+        opacity: 0;
+        transform: scaleX(0);
+      }
+      span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+    }
+  }
+
+  // ── Mobile dropdown menu ───────────────────────────────
+  &__mobile {
+    position: fixed;
+    top: v.$nav-height;
+    left: 0;
+    right: 0;
+    background: var(--clr-bg-card);
+    border-bottom: 1px solid var(--clr-border);
+    padding: v.$space-4 v.$space-6;
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-1;
+    transform: translateY(-110%);
+    opacity: 0;
+    transition:
+      transform v.$transition-base,
+      opacity v.$transition-base;
+    z-index: v.$z-sticky - 1;
+    box-shadow: var(--shadow-elevated);
+
+    // Hide on tablet+
+    @include m.md {
+      display: none;
+    }
+
+    &.is-open {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    // Override shared link styles for mobile layout
+    .navbar__link {
+      display: block;
+      padding: v.$space-3 v.$space-4;
+      font-size: v.$font-size-md;
+      border-radius: v.$radius-md;
+
+      &:hover,
+      &.active {
+        color: var(--clr-accent);
+        background: var(--clr-accent-alpha);
+      }
+    }
+  }
+}
